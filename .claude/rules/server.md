@@ -15,14 +15,14 @@ server/src/
   tasks/        бизнес-логика без hono и zod
   stores/       Entity: объекты в памяти (cache, favorite)
   types/        доменные типы (Show): ядро, ни от чего не зависит
-  services/     http (httpGet), tvmaze (URL и DTO)
+  lib/          интеграции: http (httpGet), tvmaze (core: URL, DTO, запросы; adapters: → Show)
   contract/     публичные типы API, единственное, что видит фронт
 ```
 
 - На сервере лежит логика, общая для всех клиентов: TVmaze, кеш, фильтрация, жанры, пагинация, избранное.
-- Роут тонкий: разобрать вход zod-схемой, вызвать таску, вернуть JSON. Сторы и сервисы роут не импортирует.
+- Роут тонкий: разобрать вход zod-схемой, вызвать таску, вернуть JSON. Сторы и `lib/` роут не импортирует.
 - Таски — по правилам `.claude/rules/tasks.md`, создаются `pnpm gen:task server/src/tasks/<verbName>`. Никаких `hono` и `zod` в тасках.
-- DTO TVmaze переводятся в `Show` в сетевой таске. Дальше DTO не уходят.
+- TVmaze — модуль `#lib/tvmaze/index.ts`: наружу только `getShow` и `findShows`, возвращающие `Show`. DTO за пределы модуля не уходят. Структура и правила модулей — `docs/architecture/lib.md`.
 - Кеш хранит общие для всех данные. Пользовательское (`isFavorite`) добавляется после чтения из кеша.
 - Ошибки — `{ error: string }`: `400` невалидный вход, `404` нет ресурса, `502` сбой TVmaze.
 - Авторизация: cookie `session` читает и пишет только роут (`sessionCookie.ts`), таски работают с `sessionId` и `email`. Роуты, которым нужен пользователь, подключают `requireUser` и берут `c.var.user`.

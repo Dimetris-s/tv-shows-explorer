@@ -1,6 +1,6 @@
 import type { FavoriteToggle } from '@tv/server/contract';
 
-import { httpDelete, httpPut } from '@/services/http';
+import { httpDelete, httpPut } from '@/lib/http';
 import { favoritesStore, selectIsFavorite } from '@/stores/favoritesStore';
 import type { FavoriteMark } from '@/stores/favoritesStore';
 import { dropSessionIfUnauthorized } from '@/tasks/dropSessionIfUnauthorized';

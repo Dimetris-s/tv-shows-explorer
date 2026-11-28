@@ -1,6 +1,6 @@
-import { toast } from 'sonner';
 import { useStore } from 'zustand';
 
+import { notify } from '@/lib/notifications';
 import { favoritesStore, selectIsFavorite } from '@/stores/favoritesStore';
 import { selectIsSignedIn, sessionStore } from '@/stores/sessionStore';
 
@@ -9,13 +9,14 @@ import { toggleFavorite } from './tasks/toggleFavorite';
 
 const notifySuccess = (name: string, isFavorite: boolean) =>
   isFavorite
-    ? toast.success('Добавлено в избранное', { description: name })
-    : toast.info('Убрано из избранного', { description: name });
+    ? notify.success('Добавлено в избранное', name)
+    : notify.info('Убрано из избранного', name);
 
 const notifyError = () =>
-  toast.error('Не удалось обновить избранное', {
-    description: 'Звёздочка вернулась как было. Попробуйте ещё раз.',
-  });
+  notify.error(
+    'Не удалось обновить избранное',
+    'Звёздочка вернулась как было. Попробуйте ещё раз.',
+  );
 
 export const useFavoriteStarPresenter = ({ show }: FavoriteStarProps) => {
   const isVisible = useStore(sessionStore, selectIsSignedIn);

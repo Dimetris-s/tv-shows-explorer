@@ -18,8 +18,8 @@ src/
   hooks/          # переиспользуемые хуки
   types/          # переиспользуемые типы
   stores/         # Entity: сторы zustand/vanilla
-  services/       # http-клиент, адаптер роутера; временно useQuery (docs/architecture/temporary.md)
-  lib/            # общие утилиты, пути маршрутов (paths.ts)
+  lib/            # модули интеграций: http, query, router, notifications, cn
+  constants/      # константы приложения: пути маршрутов (paths.ts)
 ```
 
 ## Папка компонента
@@ -50,5 +50,16 @@ src/
 - Снаружи папки компонента импортируй только саму папку: `@/app/ShowList/ShowCard`, а не `…/ShowCard/ShowCard`.
 - `@/components/ui/*` импортируют только обёртки в `src/components/<Name>/`.
 - Типы ответов API — только `import type { … } from '@tv/server/contract'`. Другие импорты из сервера и относительные пути в `server/` запрещены.
-- Зависимости направлены от отображения к бизнес-логике (`docs/architecture/dependencies.md`, линтер `front-layers`): `types/`, `lib/`, `services/` не знают приложения; `stores/` не импортирует таски, сервисы, хуки и компоненты.
+- Зависимости направлены от отображения к бизнес-логике (`docs/architecture/dependencies.md`, линтер `front-layers`): `types/`, `constants/`, `lib/` не знают приложения; `stores/` не импортирует таски, `lib/`, хуки и компоненты.
+
+## `lib/`
+
+Подробности: `docs/architecture/lib.md`.
+
+- Интеграция с чем-то сторонним (браузерное API, http, SDK, библиотека) — модуль `lib/<module>/`. Бизнес-логика, сторы и константы приложения — не lib.
+- Модуль: `index.ts` (только реэкспорты) + `core/` (общие возможности, без React) + `adapters/` (хуки, конвертеры, подгонка под потребителя). Папки — по необходимости.
+- Сначала интерфейс (как хочешь вызывать), потом реализация. Интерфейс диктует потребитель.
+- Снаружи модуля импорт только через `index`: `@/lib/http`, не `@/lib/http/core/request`. `core/` не импортирует React и `adapters/` (линтер `lib-modules`).
+- `lib/` не импортирует приложение (компоненты, хуки, таски, сторы, `constants/`); типы можно.
+- Тосты — `notify` из `@/lib/notifications`, не `sonner` напрямую.
 - Не больше 120 строк на `.ts`/`.tsx` (без пустых строк и комментариев). Упёрся в лимит — скилл `decompose-component`.

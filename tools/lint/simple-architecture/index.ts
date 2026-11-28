@@ -4,6 +4,7 @@ import { encapsulatedImports } from './rules/encapsulatedImports.ts';
 import { fileNaming } from './rules/fileNaming.ts';
 import { frontLayers } from './rules/frontLayers.ts';
 import { frameworkFreeTasks } from './rules/frameworkFreeTasks.ts';
+import { libModules } from './rules/libModules.ts';
 import { logicScope } from './rules/logicScope.ts';
 import { presenterUsage } from './rules/presenterUsage.ts';
 import { pureView } from './rules/pureView.ts';
@@ -21,6 +22,7 @@ const plugin = definePlugin({
     'logic-scope': logicScope,
     'framework-free-tasks': frameworkFreeTasks,
     'front-layers': frontLayers,
+    'lib-modules': libModules,
     'task-shape': taskShape,
     'server-boundary': serverBoundary,
     'server-layers': serverLayers,

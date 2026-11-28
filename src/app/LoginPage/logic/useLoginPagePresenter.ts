@@ -1,10 +1,10 @@
 import type { ChangeEvent, FormEvent } from 'react';
 import { useEffect, useState } from 'react';
-import { toast } from 'sonner';
 import { useStore } from 'zustand';
 
-import { paths } from '@/lib/paths';
-import { useNavigate } from '@/services/router';
+import { paths } from '@/constants/paths';
+import { notify } from '@/lib/notifications';
+import { useNavigate } from '@/lib/router';
 import { selectIsSignedIn, sessionStore } from '@/stores/sessionStore';
 
 import { loginErrorMessage } from './loginErrorMessage';
@@ -31,7 +31,7 @@ export const useLoginPagePresenter = () => {
     setIsSubmitting(true);
     logIn(email)
       .then(
-        (user) => toast.success('Вы вошли', { description: user.email }),
+        (user) => notify.success('Вы вошли', user.email),
         (reason: unknown) => setError(loginErrorMessage(reason)),
       )
       .finally(() => setIsSubmitting(false));

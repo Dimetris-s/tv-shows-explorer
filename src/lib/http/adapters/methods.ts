@@ -1,5 +1,5 @@
-import { request } from './request';
-import type { RequestOptions } from './request';
+import { request } from '../core/request';
+import type { RequestOptions } from '../core/request';
 
 export const httpGet = <T>(url: string, options?: RequestOptions) =>
   request<T>('GET', url, options);

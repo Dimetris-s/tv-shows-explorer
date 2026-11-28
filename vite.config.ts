@@ -62,6 +62,7 @@ export default defineConfig({
           'simple-architecture/logic-scope': 'error',
           'simple-architecture/server-boundary': 'error',
           'simple-architecture/front-layers': 'error',
+          'simple-architecture/lib-modules': 'error',
           'no-restricted-imports': [
             'error',
             {
@@ -69,7 +70,7 @@ export default defineConfig({
                 {
                   name: 'wouter',
                   message:
-                    'Роутер подключён через адаптер: импортируй useNavigate и usePathname из @/services/router.',
+                    'Роутер подключён через адаптер: импортируй useNavigate и usePathname из @/lib/router.',
                 },
               ],
             },
@@ -77,7 +78,7 @@ export default defineConfig({
         },
       },
       {
-        files: ['src/services/router/**'],
+        files: ['src/lib/router/**'],
         rules: {
           'no-restricted-imports': 'off',
         },
@@ -88,6 +89,7 @@ export default defineConfig({
           'max-lines': ['error', { max: 120, skipBlankLines: true, skipComments: true }],
           'import/no-default-export': 'error',
           'simple-architecture/server-layers': 'error',
+          'simple-architecture/lib-modules': 'error',
         },
       },
       {

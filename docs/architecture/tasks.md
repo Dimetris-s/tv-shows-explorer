@@ -43,7 +43,7 @@ View (`.tsx`) таски не импортирует.
 
 ## Сеть
 
-Есть один http-клиент (`src/services/http/`): `httpGet`, `httpPost`, `httpPut`, `httpDelete` поверх общей обёртки над `fetch`. Отдельного слоя доступа к данным (`productApi`, репозиториев) нет: запрос данных — это таска.
+Есть один http-клиент (`src/lib/http/`): `httpGet`, `httpPost`, `httpPut`, `httpDelete` поверх общей обёртки над `fetch`. Отдельного слоя доступа к данным (`productApi`, репозиториев) нет: запрос данных — это таска.
 
 Фронт ходит только в наш API. Внешние API (TVmaze) знает только сервер.
 
@@ -61,7 +61,7 @@ export const fetchShowsPage = (params: ShowsPageParams, signal?: AbortSignal) =>
 
 ### Почему без DAL
 
-Плюсы: сценарий читается в одном месте, нет прослоек, которые только передают вызов дальше, а смена транспорта всё равно затрагивает одно место (`services/http`).
+Плюсы: сценарий читается в одном месте, нет прослоек, которые только передают вызов дальше, а смена транспорта всё равно затрагивает одно место (`lib/http`).
 
 Минусы: таска знает конкретный бэкенд и его формат, а при втором потребителе возможно дублирование. Первое смягчает маппинг в свой тип, второе — вынос общей таски. Направление зависимостей: `dependencies.md`.
 
@@ -72,13 +72,13 @@ export const fetchShowsPage = (params: ShowsPageParams, signal?: AbortSignal) =>
 
 ### Router на фронте
 
-Роутер — [wouter](https://github.com/molefrog/wouter) за адаптером `src/services/router/`. Приложение зависит от нашего интерфейса, а не от библиотеки (инверсия зависимостей, `dependencies.md`):
+Роутер — [wouter](https://github.com/molefrog/wouter) за адаптером `src/lib/router/`. Приложение зависит от нашего интерфейса, а не от библиотеки (инверсия зависимостей, `dependencies.md`):
 
 - `useNavigate()` → `navigate(path, { replace })`, `usePathname()` → текущий путь. Вызываются только в презентерах.
-- Пути — константы `paths` из `src/lib/paths.ts`, строк `'/login'` в коде нет.
+- Пути — константы `paths` из `src/constants/paths.ts`, строк `'/login'` в коде нет.
 - Ссылка — компонент `Link` (`src/components/Link`): настоящий `<a href>`, клик без модификаторов уходит в `navigate`.
 - Какую страницу показать, решает презентер (`isLoginPage`), View рендерит по флагу. Редиректы — `navigate(…, { replace: true })` в эффекте презентера.
-- `wouter` импортирует только `src/services/router/` (`no-restricted-imports`). Смена роутера — переписать адаптер.
+- `wouter` импортирует только `src/lib/router/` (`no-restricted-imports`). Смена роутера — переписать адаптер.
 
 Если понадобятся загрузчики данных на уровне маршрута (react-router data mode, TanStack Router), это смена архитектуры загрузки данных, а не замена библиотеки: адаптер от этого не спасает.
 

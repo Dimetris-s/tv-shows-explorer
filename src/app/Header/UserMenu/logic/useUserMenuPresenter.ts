@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { useStore } from 'zustand';
 
+import { notify } from '@/lib/notifications';
 import { selectEmail, sessionStore } from '@/stores/sessionStore';
 
 import { logOut } from './tasks/logOut';
@@ -13,7 +13,7 @@ export const useUserMenuPresenter = () => {
   const handleLogOut = () => {
     setIsLoggingOut(true);
     logOut()
-      .catch(() => toast.error('Не удалось выйти', { description: 'Попробуйте ещё раз.' }))
+      .catch(() => notify.error('Не удалось выйти', 'Попробуйте ещё раз.'))
       .finally(() => setIsLoggingOut(false));
   };
 

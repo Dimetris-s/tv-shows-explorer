@@ -1,6 +1,6 @@
 import type { LoginRequest, LoginResponse } from '@tv/server/contract';
 
-import { httpPost } from '@/services/http';
+import { httpPost } from '@/lib/http';
 import { loadFavoritesCount } from '@/tasks/loadFavoritesCount';
 import { setCurrentUser } from '@/tasks/setCurrentUser';
 

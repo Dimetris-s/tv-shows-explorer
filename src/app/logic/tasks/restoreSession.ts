@@ -1,6 +1,6 @@
 import type { Session } from '@tv/server/contract';
 
-import { httpGet } from '@/services/http';
+import { httpGet } from '@/lib/http';
 import { loadFavoritesCount } from '@/tasks/loadFavoritesCount';
 import { setCurrentUser } from '@/tasks/setCurrentUser';
 

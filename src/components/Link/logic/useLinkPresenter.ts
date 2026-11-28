@@ -1,7 +1,7 @@
 import type { MouseEvent } from 'react';
 
 import { buttonVariants } from '@/components/ui/button';
-import { useNavigate } from '@/services/router';
+import { useNavigate } from '@/lib/router';
 
 import type { LinkProps } from '../Link.types';
 

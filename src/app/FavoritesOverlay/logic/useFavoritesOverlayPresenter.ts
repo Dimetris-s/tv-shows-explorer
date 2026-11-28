@@ -1,6 +1,6 @@
 import { useStore } from 'zustand';
 
-import { useQuery } from '@/services/query';
+import { useQuery } from '@/lib/query';
 import { favoritesStore, selectIsFavorite } from '@/stores/favoritesStore';
 
 import type { FavoritesOverlayProps } from '../FavoritesOverlay.types';

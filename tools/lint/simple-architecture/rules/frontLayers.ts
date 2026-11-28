@@ -5,15 +5,15 @@ import { defineRule } from 'vite-plus/lint/plugins';
 import { isInside, resolveSpecifier, srcRootOf, TASKS_DIR } from '../paths.ts';
 
 const FORBIDDEN: Record<string, string[]> = {
-  types: ['app', 'components', 'hooks', 'tasks', 'stores', 'services', 'lib'],
-  lib: ['app', 'components', 'hooks', 'tasks', 'stores', 'services'],
-  stores: ['app', 'components', 'hooks', 'tasks', 'services'],
-  services: ['app', 'components', 'hooks', 'tasks', 'stores'],
+  types: ['app', 'components', 'hooks', 'tasks', 'stores', 'lib', 'constants'],
+  constants: ['app', 'components', 'hooks', 'tasks', 'stores', 'lib'],
+  lib: ['app', 'components', 'hooks', 'tasks', 'stores', 'constants'],
+  stores: ['app', 'components', 'hooks', 'tasks', 'lib'],
   tasks: ['app', 'components', 'hooks'],
   hooks: ['app', 'components'],
 };
 
-const VIEW_FORBIDDEN = ['stores', 'services'];
+const VIEW_FORBIDDEN = ['stores', 'lib'];
 
 const layerOf = (file: string, srcRoot: string) =>
   isInside(file, srcRoot) ? path.relative(srcRoot, file).split(path.sep)[0] : undefined;
@@ -32,7 +32,7 @@ export const frontLayers = defineRule({
     docs: { description: 'Client dependencies point from the view towards business logic.' },
     messages: {
       layer:
-        '`{{own}}/` не зависит от `{{layer}}/`. Зависимости направлены от отображения к бизнес-логике: компоненты → презентеры → таски → сторы, а `services/`, `lib/` и `types/` ничего не знают о приложении.',
+        '`{{own}}/` не зависит от `{{layer}}/`. Зависимости направлены от отображения к бизнес-логике: компоненты → презентеры → таски → сторы, а `lib/`, `constants/` и `types/` ничего не знают о приложении.',
       view: 'View не импортирует `{{target}}`: данные и обработчики готовит презентер.',
     },
   },

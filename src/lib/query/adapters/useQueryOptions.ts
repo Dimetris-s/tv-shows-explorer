@@ -1,6 +1,4 @@
-export type QueryKey = readonly unknown[];
-
-export type QueryFn<T> = (context: { signal: AbortSignal }) => Promise<T>;
+import type { QueryFn, QueryKey } from '../core/queryFn';
 
 export type UseQueryOptions<T> = {
   queryKey: QueryKey;

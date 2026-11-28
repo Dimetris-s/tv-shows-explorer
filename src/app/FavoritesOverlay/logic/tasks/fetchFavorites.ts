@@ -1,6 +1,6 @@
 import type { ShowListItem } from '@tv/server/contract';
 
-import { httpGet } from '@/services/http';
+import { httpGet } from '@/lib/http';
 import { favoritesStore } from '@/stores/favoritesStore';
 import { dropSessionIfUnauthorized } from '@/tasks/dropSessionIfUnauthorized';
 

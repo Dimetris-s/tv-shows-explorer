@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useEffectEvent, useState, useSyncExternalStore } from 'react';
 
-import { hashQueryKey, queryStore } from './queryStore';
-import type { QueryResult, UseQueryOptions } from './types';
+import { hashQueryKey, queryStore } from '../core/queryStore';
+import type { QueryResult, UseQueryOptions } from './useQueryOptions';
 
 const DEFAULT_STALE_TIME = 5 * 60_000;
 

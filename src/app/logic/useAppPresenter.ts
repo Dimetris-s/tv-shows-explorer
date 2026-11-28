@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 
-import { paths } from '@/lib/paths';
-import { usePathname } from '@/services/router';
+import { paths } from '@/constants/paths';
+import { usePathname } from '@/lib/router';
 import { selectIsSignedIn, sessionStore } from '@/stores/sessionStore';
 
 import { restoreSession } from './tasks/restoreSession';

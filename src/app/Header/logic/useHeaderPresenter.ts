@@ -1,7 +1,7 @@
 import { useStore } from 'zustand';
 
-import { paths } from '@/lib/paths';
-import { usePathname } from '@/services/router';
+import { paths } from '@/constants/paths';
+import { usePathname } from '@/lib/router';
 import { selectIsGuest, selectIsSignedIn, sessionStore } from '@/stores/sessionStore';
 
 import type { HeaderProps } from '../Header.types';

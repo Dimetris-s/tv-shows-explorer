@@ -1,5 +1,5 @@
 import type { Show } from '#types/show.ts';
-import type { TvmazeShow } from '#services/tvmaze/index.ts';
+import type { TvmazeShow } from '../core/types.ts';
 
 const ENTITIES: Record<string, string> = {
   '&amp;': '&',

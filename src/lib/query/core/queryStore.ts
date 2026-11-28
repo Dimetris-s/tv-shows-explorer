@@ -1,4 +1,4 @@
-import type { QueryFn, QueryKey } from './types';
+import type { QueryFn, QueryKey } from './queryFn';
 
 export type QueryStatus = 'idle' | 'pending' | 'success' | 'error';
 

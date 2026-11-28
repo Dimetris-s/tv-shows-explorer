@@ -5,16 +5,18 @@ import { defineRule } from 'vite-plus/lint/plugins';
 import { isInside, resolveSpecifier, serverSrcOf } from '../paths.ts';
 
 const FORBIDDEN: Record<string, string[]> = {
-  routes: ['stores', 'services'],
+  routes: ['stores', 'lib'],
   tasks: ['routes'],
-  contract: ['routes', 'tasks', 'stores', 'services'],
-  stores: ['routes', 'tasks', 'services', 'contract'],
-  types: ['routes', 'tasks', 'stores', 'services', 'contract'],
+  lib: ['routes', 'tasks', 'stores', 'contract'],
+  contract: ['routes', 'tasks', 'stores', 'lib'],
+  stores: ['routes', 'tasks', 'lib', 'contract'],
+  types: ['routes', 'tasks', 'stores', 'lib', 'contract'],
 };
 
-const MESSAGE_OF: Record<string, 'routes' | 'tasks' | 'inner'> = {
+const MESSAGE_OF: Record<string, 'routes' | 'tasks' | 'lib' | 'inner'> = {
   routes: 'routes',
   tasks: 'tasks',
+  lib: 'lib',
 };
 
 const layerOf = (file: string, serverSrc: string) =>
@@ -28,6 +30,7 @@ export const serverLayers = defineRule({
       routes:
         'Роут не обращается к `{{layer}}/` напрямую: вызови таску. Роут только разбирает запрос и отдаёт ответ.',
       tasks: 'Таска не импортирует роуты: зависимость направлена от роута к таске.',
+      lib: '`lib/` — интеграции со сторонним и не знает приложения: импорт из `{{layer}}/` запрещён. Доменные типы (`types/`) можно.',
       inner:
         '`{{own}}/` стабильнее, чем `{{layer}}/`, и не зависит от него. Зависимости направлены внутрь: роуты → таски → сторы → доменные типы (`types/`).',
     },

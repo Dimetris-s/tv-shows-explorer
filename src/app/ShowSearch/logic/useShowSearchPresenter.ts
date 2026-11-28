@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useStore } from 'zustand';
 
-import { useQuery } from '@/services/query';
+import { useQuery } from '@/lib/query';
 import { selectEmail, sessionStore } from '@/stores/sessionStore';
 
 import { toSearchView } from './searchView';

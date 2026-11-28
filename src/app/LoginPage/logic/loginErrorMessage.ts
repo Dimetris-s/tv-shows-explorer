@@ -1,4 +1,4 @@
-import { HttpError } from '@/services/http';
+import { HttpError } from '@/lib/http';
 
 const BAD_REQUEST = 400;
 

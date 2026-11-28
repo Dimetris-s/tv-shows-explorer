@@ -90,11 +90,11 @@ src/
   hooks/          # хуки, которые уже переиспользуются
   types/          # типы, которые уже переиспользуются
   stores/         # Entity: сторы zustand/vanilla (docs/architecture/tasks.md)
-  services/       # инфраструктура: http-клиент, временно useQuery
-  lib/            # общие утилиты (cn и т. п.)
+  lib/            # модули интеграций со сторонним: http, query, router, notifications, cn (lib.md)
+  constants/      # константы приложения: пути маршрутов (paths.ts)
 ```
 
-Папки `tasks/`, `hooks/`, `types/` и `stores/` создаются, когда в них появляется первый файл.
+Папки `tasks/`, `hooks/`, `types/`, `stores/` и `constants/` создаются, когда в них появляется первый файл.
 
 Типы ответов API не объявляются на фронте: они импортируются из контракта сервера (`import type { Show } from '@tv/server/contract'`). Раскладка сервера — в `backend.md`.
 

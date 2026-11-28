@@ -4,7 +4,7 @@ import { defineRule } from 'vite-plus/lint/plugins';
 
 import { isComponentDir, isInside, resolveSpecifier, srcRootOf } from '../paths.ts';
 
-const REACT_PACKAGE = /^(react|react-dom)(\/|$)|^react-/;
+export const REACT_PACKAGE = /^(react|react-dom)(\/|$)|^react-/;
 const SERVER_FRAMEWORK = /^(hono|zod)(\/|$)|^@hono\//;
 const HOOK_MODULE = /^use[A-Z]/;
 

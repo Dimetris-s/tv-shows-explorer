@@ -62,9 +62,9 @@ server/src/
   tasks/            бизнес-логика: функции-глаголы без hono и zod
   stores/           Entity: const cache = {}, const favorite = {}
   types/            доменные типы (Show): ядро, ни от чего не зависит
-  services/
+  lib/              интеграции со сторонним (lib.md)
     http/           httpGet для внешних API
-    tvmaze/         TVMAZE_URL и DTO TVmaze
+    tvmaze/         core: URL, DTO, запросы; adapters: DTO → Show
   contract/         публичные типы API: реэкспорт доменных типов и формы ответов
 ```
 
@@ -81,7 +81,7 @@ shows.get('/', zValidator('query', searchQuery, onInvalid), async (c) => {
 });
 ```
 
-- Роут импортирует таски, контракт, `hono`, `zod`. Сторы и сервисы — только через таски.
+- Роут импортирует таски, контракт, `hono`, `zod`. Сторы и `lib/` — только через таски.
 - zod-схемы входа лежат в файле роута: это граница HTTP. Таска получает уже типизированные параметры.
 - Ошибки API — `{ error: string }` со статусом: невалидный вход — `400` (общий hook валидатора), неизвестный ресурс — `404`, сбой TVmaze — `502` (`app.onError`).
 
@@ -110,7 +110,7 @@ shows.get('/', zValidator('query', searchQuery, onInvalid), async (c) => {
 
 ## Как фронт ходит в API
 
-- Клиентская таска вызывает `httpGet` / `httpPut` / `httpDelete` из `@/services/http` с относительным путём `/api/...` и типизирует ответ типом из `@tv/server/contract`.
+- Клиентская таска вызывает `httpGet` / `httpPut` / `httpDelete` из `@/lib/http` с относительным путём `/api/...` и типизирует ответ типом из `@tv/server/contract`.
 - В dev Vite проксирует `/api` на `localhost:3000`, в проде nginx фронта проксирует `/api/` на контейнер `api`. Один origin — CORS не нужен, cookie работают без настроек.
 - Hono RPC (`hc<AppType>`) не используем: явный контракт и один http-клиент.
 

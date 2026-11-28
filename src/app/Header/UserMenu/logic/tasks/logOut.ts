@@ -1,4 +1,4 @@
-import { httpPost } from '@/services/http';
+import { httpPost } from '@/lib/http';
 import { setCurrentUser } from '@/tasks/setCurrentUser';
 
 export const logOut = async () => {

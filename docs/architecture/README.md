@@ -15,6 +15,7 @@ VIPER: **V**iew, **I**nteractor, **P**resenter, **E**ntity, **R**outer.
 | Tasks (Interactor), Entity, Router  | [tasks.md](./tasks.md)                   |
 | Backend: граница фронта и бэка      | [backend.md](./backend.md)               |
 | Направление зависимостей            | [dependencies.md](./dependencies.md)     |
+| Lib: модули интеграций              | [lib.md](./lib.md)                       |
 | Строгость: линтер и лимит строк     | [enforcement.md](./enforcement.md)       |
 | Временные решения (до новых уроков) | [temporary.md](./temporary.md)           |
 

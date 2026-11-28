@@ -1,6 +1,6 @@
 import type { ShowsPage } from '@tv/server/contract';
 
-import { httpGet } from '@/services/http';
+import { httpGet } from '@/lib/http';
 
 export type ShowsPageParams = {
   query: string;

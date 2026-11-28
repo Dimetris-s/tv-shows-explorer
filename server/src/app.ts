@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { logger } from 'hono/logger';
 
 import type { ApiError } from '#contract/index.ts';
-import { HttpError } from '#services/http/index.ts';
+import { HttpError } from '#lib/http/index.ts';
 
 import { auth } from './routes/auth.ts';
 import type { AppEnv } from './routes/env.ts';
