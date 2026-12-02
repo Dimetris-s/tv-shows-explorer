@@ -64,6 +64,7 @@ const { getAddress, isLoading, error } = useGetCurrentAddress(setAddress);
   - `keepPreviousData: true` — показывать прошлые данные, пока грузится новый ключ.
 - `router/` — адаптер над wouter: `useNavigate`, `usePathname` (`tasks.md`, раздел «Router»).
 - `notifications/` — адаптер над sonner: `notify.success(title, description?)`, `notify.info`, `notify.error`. Вызывается в презентерах. Контейнер тостов — компонент `Toaster`.
+- `featureFlags/` — флаги с сервера в реальном времени (`docs/specs/feature-flags.md`). `core/flagsStream.ts` — `EventSource` на `/api/flags/stream`, последний снимок и подписчики, без React; соединение открыто, пока есть подписчики. `adapters/useFeatureFlag(name)` — `useSyncExternalStore` поверх core, как `useCurrentWidth` из resize manager: компонент перерисуется, только когда изменится его флаг. До первого снимка — `null`, значение по умолчанию выбирает презентер.
 - `cn.ts` — настройка `cn` под токены дизайн-системы (алиас `cn` в Vite и `tsconfig`).
 
 Презентер получает данные через `useQuery`, а запрос выполняет таска:
@@ -80,6 +81,7 @@ const { data, isLoading, isError } = useQuery({
 ### Сервер (`server/src/lib/`)
 
 - `http/` — `httpGet` для внешних API и `HttpError` (`app.onError` отвечает `502`).
+- `pubsub/` — рассылка событий по теме: `subscribe(topic, listener)` возвращает отписку, `publish(topic)` вызывает подписчиков. Сейчас в памяти процесса; при нескольких инстансах сервера core меняется на Redis Pub/Sub, а таски не меняются. Данных в событии нет: подписчик сам читает актуальное состояние.
 - `tvmaze/` — API TVmaze. `core/`: `TVMAZE_URL`, DTO, `requestShow(id)` (сырой `TvmazeShow` или `null` на 404), `requestShowSearch(query)`. `adapters/`: `mapTvmazeShow` (DTO → доменный `Show`), `getShow(id)`, `findShows(query)`. Наружу — только адаптеры: DTO за пределы модуля не уходят. Кеш и нормализация запроса — бизнес-логика, они в тасках `fetchShow` и `searchShows`.
 
 ## Что проверяет линтер

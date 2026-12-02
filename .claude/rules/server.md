@@ -15,7 +15,7 @@ server/src/
   tasks/        бизнес-логика без hono и zod
   stores/       Entity: объекты в памяти (cache, favorite)
   types/        доменные типы (Show): ядро, ни от чего не зависит
-  lib/          интеграции: http (httpGet), tvmaze (core: URL, DTO, запросы; adapters: → Show)
+  lib/          интеграции: http (httpGet), tvmaze (core: URL, DTO, запросы; adapters: → Show), pubsub
   contract/     публичные типы API, единственное, что видит фронт
 ```
 

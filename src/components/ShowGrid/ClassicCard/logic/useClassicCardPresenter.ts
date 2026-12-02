@@ -1,7 +1,7 @@
-import type { ShowCardProps } from '../ShowCard.types';
-import { formatMeta, formatOverline, formatYears } from './formatShow';
+import { formatGenres, formatMeta, formatOverline, formatYears } from '../../utils/formatShow';
+import type { ClassicCardProps } from '../ClassicCard.types';
 
-export const useShowCardPresenter = ({ show, highlightedGenre }: ShowCardProps) => {
+export const useClassicCardPresenter = ({ show, highlightedGenre }: ClassicCardProps) => {
   const meta = formatMeta(show);
 
   return {
@@ -11,11 +11,7 @@ export const useShowCardPresenter = ({ show, highlightedGenre }: ShowCardProps) 
     summary: show.summary,
     metaPrefix:
       meta.length > 0 && show.genres.length > 0 ? `${meta.join(' · ')} · ` : meta.join(' · '),
-    genres: show.genres.map((genre, index) => ({
-      name: genre,
-      separator: index > 0 ? ', ' : '',
-      isHighlighted: genre === highlightedGenre,
-    })),
+    genres: formatGenres(show, highlightedGenre, ', '),
     poster: {
       imageUrl: show.posterUrl,
       title: show.name,

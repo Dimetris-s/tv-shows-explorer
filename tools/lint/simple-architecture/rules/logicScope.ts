@@ -15,7 +15,7 @@ const PRESENTER_MODULE = /^use[A-Za-z0-9]*Presenter$/;
 
 const scopeViolation = (resolved: string, filename: string) => {
   for (const segment of SCOPED_DIRS) {
-    const owner = ownerOfSegment(resolved, segment);
+    const owner = ownerOfSegment(path.dirname(resolved), segment);
     if (owner !== null && !isInside(filename, owner)) return owner;
   }
   return null;

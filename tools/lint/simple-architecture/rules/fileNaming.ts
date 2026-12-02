@@ -8,7 +8,7 @@ const PASCAL_CASE = /^[A-Z][A-Za-z0-9]*$/;
 const PRESENTER_FILE = /^use[A-Za-z0-9]*Presenter\.ts$/;
 const TYPES_FILE = /\.types\.ts$/;
 const TEST_FILE = /\.test\.tsx?$/;
-const LOWERCASE_DIRS = ['logic', 'tasks', 'hooks', 'types', 'components'];
+const LOWERCASE_DIRS = ['logic', 'tasks', 'hooks', 'types', 'utils', 'components'];
 
 const miscasedDirOf = (filename: string, cwd: string) =>
   path

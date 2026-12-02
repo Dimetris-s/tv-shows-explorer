@@ -1,15 +1,14 @@
-import { ShowCard } from './ShowCard';
 import type { ShowGridProps } from './ShowGrid.types';
+import { useShowGridPresenter } from './logic/useShowGridPresenter';
 
-export const ShowGrid = ({ label, shows, highlightedGenre }: ShowGridProps) => {
+export const ShowGrid = (props: ShowGridProps) => {
+  const { label, shows, highlightedGenre, Card, gridClassName } = useShowGridPresenter(props);
+
   return (
-    <ul
-      aria-label={label}
-      className="grid grid-cols-1 gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-3"
-    >
+    <ul aria-label={label} className={gridClassName}>
       {shows.map((show) => (
         <li key={show.id}>
-          <ShowCard show={show} highlightedGenre={highlightedGenre} />
+          <Card show={show} highlightedGenre={highlightedGenre} />
         </li>
       ))}
     </ul>

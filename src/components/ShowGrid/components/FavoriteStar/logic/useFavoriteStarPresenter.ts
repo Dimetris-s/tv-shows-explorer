@@ -18,7 +18,7 @@ const notifyError = () =>
     'Звёздочка вернулась как было. Попробуйте ещё раз.',
   );
 
-export const useFavoriteStarPresenter = ({ show }: FavoriteStarProps) => {
+export const useFavoriteStarPresenter = ({ show, placement = 'overlay' }: FavoriteStarProps) => {
   const isVisible = useStore(sessionStore, selectIsSignedIn);
   const isFavorite = useStore(favoritesStore, (state) => selectIsFavorite(state, show));
 
@@ -29,6 +29,7 @@ export const useFavoriteStarPresenter = ({ show }: FavoriteStarProps) => {
   return {
     isVisible,
     isFavorite,
+    isOverlay: placement === 'overlay',
     label: isFavorite ? 'Убрать из избранного' : 'Добавить в избранное',
     handleToggle,
   };

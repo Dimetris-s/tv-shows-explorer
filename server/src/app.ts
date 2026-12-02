@@ -7,6 +7,7 @@ import { HttpError } from '#lib/http/index.ts';
 import { auth } from './routes/auth.ts';
 import type { AppEnv } from './routes/env.ts';
 import { favorites } from './routes/favorites.ts';
+import { featureFlags } from './routes/featureFlags.ts';
 import { session } from './routes/session.ts';
 import { shows } from './routes/shows.ts';
 
@@ -17,6 +18,7 @@ export const app = new Hono<AppEnv>()
   .route('/auth', auth)
   .route('/shows', shows)
   .route('/favorites', favorites)
+  .route('/flags', featureFlags)
   .notFound((c) => c.json<ApiError>({ error: 'Not found' }, 404))
   .onError((error, c) => {
     if (error instanceof HttpError) {

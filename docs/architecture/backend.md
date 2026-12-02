@@ -59,12 +59,14 @@ server/src/
     session.ts      middleware: cookie session → c.var.user (User | null)
     requireUser.ts  middleware: без пользователя — 401
     sessionCookie.ts чтение и запись cookie session
+    featureFlags.ts снимок флагов, смена значения, поток SSE
   tasks/            бизнес-логика: функции-глаголы без hono и zod
   stores/           Entity: const cache = {}, const favorite = {}
   types/            доменные типы (Show): ядро, ни от чего не зависит
   lib/              интеграции со сторонним (lib.md)
     http/           httpGet для внешних API
     tvmaze/         core: URL, DTO, запросы; adapters: DTO → Show
+    pubsub/         subscribe / publish по теме
   contract/         публичные типы API: реэкспорт доменных типов и формы ответов
 ```
 
@@ -92,6 +94,12 @@ shows.get('/', zValidator('query', searchQuery, onInvalid), async (c) => {
 - `cache` — ответы TVmaze: ключ — нормализованный URL запроса, значение — `{ data, storedAt }`, срок жизни 5 минут. Хранятся уже смапленные `Show`, поэтому смена жанра и страницы по тому же запросу не ходит в TVmaze.
 - `favorite` — избранное по пользователю: `favorite[email][showId] = { show, addedAt }`.
 - `session` — сессии: `session[sessionId] = email`. `sessionId` лежит в httpOnly cookie `session`.
+- `featureFlags` — текущие значения флагов (`docs/specs/feature-flags.md`). Реестр флагов и значения по умолчанию — `types/featureFlags.ts`.
+
+### Feature flags и SSE
+
+- Таски: `getFeatureFlags`, `setFeatureFlag(name, value)` — проверяет имя и значение по реестру, сохраняет и публикует событие в `lib/pubsub`, `subscribeToFeatureFlags(listener)` — возвращает отписку.
+- Роут `GET /api/flags/stream` — только транспорт: `streamSSE` из `hono/streaming`, подписка через таску, отписка в `onAbort`, heartbeat. Что и когда отправлять, решают таски.
 
 ### Авторизация
 

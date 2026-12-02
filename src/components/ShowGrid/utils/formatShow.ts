@@ -21,3 +21,14 @@ export const formatOverline = (show: Show) =>
 
 export const formatMeta = ({ channel, runtime }: Show) =>
   [channel, runtime ? `${runtime} мин` : null].filter(Boolean);
+
+export const formatGenres = (
+  { genres }: Show,
+  highlightedGenre: string | null,
+  separator: string,
+) =>
+  genres.map((genre, index) => ({
+    name: genre,
+    separator: index > 0 ? separator : '',
+    isHighlighted: genre === highlightedGenre,
+  }));

@@ -1,12 +1,13 @@
 import { Typography } from '@/components/Typography';
 
-import { FavoriteStar } from './FavoriteStar';
-import type { ShowCardProps } from './ShowCard.types';
+import { FavoriteStar } from '../components/FavoriteStar';
+import type { ClassicCardProps } from './ClassicCard.types';
 import { ShowPoster } from './ShowPoster';
-import { useShowCardPresenter } from './logic/useShowCardPresenter';
+import { useClassicCardPresenter } from './logic/useClassicCardPresenter';
 
-export const ShowCard = (props: ShowCardProps) => {
-  const { show, name, overline, summary, metaPrefix, genres, poster } = useShowCardPresenter(props);
+export const ClassicCard = (props: ClassicCardProps) => {
+  const { show, name, overline, summary, metaPrefix, genres, poster } =
+    useClassicCardPresenter(props);
 
   return (
     <article className="flex flex-col gap-2.5">

@@ -26,7 +26,7 @@ export const resolveSpecifier = (specifier: string, filename: string, cwd: strin
 
 export const LOGIC_DIR = 'logic';
 export const TASKS_DIR = 'tasks';
-export const SCOPED_DIRS = ['components', 'tasks', 'types'];
+export const SCOPED_DIRS = ['components', 'tasks', 'types', 'utils'];
 
 const segmentsOf = (file: string) => file.split(path.sep);
 
