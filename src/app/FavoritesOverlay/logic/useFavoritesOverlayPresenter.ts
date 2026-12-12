@@ -1,10 +1,11 @@
 import { useStore } from 'zustand';
 
 import { useQuery } from '@/lib/query';
-import { favoritesStore, selectIsFavorite } from '@/stores/favoritesStore';
+import { favoritesStore } from '@/stores/favoritesStore';
 
 import type { FavoritesOverlayProps } from '../FavoritesOverlay.types';
 import { fetchFavorites } from './tasks/fetchFavorites';
+import { keepFavoriteShows } from './utils/keepFavoriteShows';
 
 export const useFavoritesOverlayPresenter = ({ isOpen, onClose }: FavoritesOverlayProps) => {
   const favorites = useStore(favoritesStore);
@@ -15,7 +16,7 @@ export const useFavoritesOverlayPresenter = ({ isOpen, onClose }: FavoritesOverl
     staleTime: 0,
   });
 
-  const shows = (data ?? []).filter((show) => selectIsFavorite(favorites, show));
+  const shows = keepFavoriteShows(data, favorites);
 
   const handleOpenChange = (open: boolean) => {
     if (!open) onClose();

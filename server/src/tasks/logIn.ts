@@ -6,8 +6,10 @@ export type LogInResult = {
   user: User;
 };
 
+const normalizeEmail = (email: string) => email.trim().toLowerCase();
+
 export const logIn = (email: string): LogInResult => {
-  const user = { email: email.trim().toLowerCase() };
+  const user = { email: normalizeEmail(email) };
   const sessionId = crypto.randomUUID();
   session[sessionId] = user.email;
   return { sessionId, user };

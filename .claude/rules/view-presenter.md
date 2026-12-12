@@ -47,5 +47,6 @@ export const Name = (props: NameProps) => {
 - Обработчик с параметром внутри `map` — это фабрика: `const handleSelect = (id: number) => () => onSelect(id);`, в JSX `onClick={handleSelect(item.id)}`.
 - Возвращает один объект, компонент его деструктурирует.
 - Принимает те же пропсы, что и компонент: тип `NameProps` из `Name.types.ts`.
-- Если презентер разросся, вспомогательные хуки и хелперы лежат рядом, в `logic/`.
+- В файле презентера только сам хук (`presenter-shape`). Любое вычисление, форматирование, проверку выноси в утилиту `logic/utils/<verbName>.ts`, даже из трёх строк (`.claude/rules/utils.md`). Презентер — список имён утилит и тасок, без деталей реализации.
+- Вспомогательные хуки с состоянием лежат рядом, в `logic/` (`useDebouncedValue.ts`).
 - Бизнес-логику вызывает из тасок (`.claude/rules/tasks.md`), сам её не реализует. Навигация — в презентере: `useNavigate` и `usePathname` из `@/lib/router`, пути из `paths` (`@/constants/paths`). `wouter` напрямую не импортируй. Ссылка во View — компонент `Link`.

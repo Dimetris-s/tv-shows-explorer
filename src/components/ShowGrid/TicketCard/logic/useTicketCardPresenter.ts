@@ -1,14 +1,17 @@
-import { formatGenres, formatMeta, formatYears } from '../../utils/formatShow';
+import { formatGenres } from '../../utils/formatGenres';
+import { formatMeta } from '../../utils/formatMeta';
 import type { TicketCardProps } from '../TicketCard.types';
+import { formatRating } from './utils/formatRating';
+import { formatTicketOverline } from './utils/formatTicketOverline';
 
 export const useTicketCardPresenter = ({ show, highlightedGenre }: TicketCardProps) => ({
   show,
   name: show.name,
-  overline: ['Сеанс', formatYears(show)].filter(Boolean).join(' · '),
+  overline: formatTicketOverline(show),
   meta: formatMeta(show).join(' · '),
   genres: formatGenres(show, highlightedGenre, ' · '),
   posterUrl: show.posterUrl,
-  rating: show.rating === null ? '—' : String(show.rating),
+  rating: formatRating(show.rating),
   hasRating: show.rating !== null,
   isRunning: show.isRunning,
 });

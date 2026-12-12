@@ -42,5 +42,5 @@
 - Каждый дизайн — отдельный компонент в `ShowGrid/` со своим презентером: `ClassicCard`, `TicketCard`. Все принимают одни пропсы `CardProps` (`ShowGrid/types/cardProps.ts`): `show` и `highlightedGenre`.
 - Выбор дизайна — карта `cardDesigns` (`ShowGrid/logic/cardDesigns.ts`): значение флага → `{ Card, gridClassName }`. Презентер `ShowGrid` берёт запись по флагу, View рендерит `<Card />`. Флагов `isTicket` нигде нет.
 - Карта объявлена через `satisfies Record<FeatureFlags['showCardDesign'], …>`: новое значение флага в реестре сервера не скомпилируется, пока для него нет карточки.
-- Общее для дизайнов: звезда `ShowGrid/components/FavoriteStar`, форматирование `ShowGrid/utils/formatShow.ts`.
+- Общее для дизайнов: звезда `ShowGrid/components/FavoriteStar`, форматирование `ShowGrid/utils/` (`formatYears`, `formatOverline`, `formatMeta`, `formatGenres`).
 - Новый дизайн: значение в реестре сервера, папка `ShowGrid/<Name>Card` (генератором), строка в `cardDesigns`. Убрать дизайн после эксперимента — обратные шаги.

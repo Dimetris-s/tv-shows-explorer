@@ -5,8 +5,9 @@ import { defineRule } from 'vite-plus/lint/plugins';
 import { isInside, resolveSpecifier, srcRootOf, TASKS_DIR } from '../paths.ts';
 
 const FORBIDDEN: Record<string, string[]> = {
-  types: ['app', 'components', 'hooks', 'tasks', 'stores', 'lib', 'constants'],
-  constants: ['app', 'components', 'hooks', 'tasks', 'stores', 'lib'],
+  types: ['app', 'components', 'hooks', 'tasks', 'stores', 'lib', 'constants', 'utils'],
+  utils: ['app', 'components', 'hooks', 'tasks', 'stores', 'lib', 'constants'],
+  constants: ['app', 'components', 'hooks', 'tasks', 'stores', 'lib', 'utils'],
   lib: ['app', 'components', 'hooks', 'tasks', 'stores', 'constants'],
   stores: ['app', 'components', 'hooks', 'tasks', 'lib'],
   tasks: ['app', 'components', 'hooks'],
@@ -32,7 +33,7 @@ export const frontLayers = defineRule({
     docs: { description: 'Client dependencies point from the view towards business logic.' },
     messages: {
       layer:
-        '`{{own}}/` не зависит от `{{layer}}/`. Зависимости направлены от отображения к бизнес-логике: компоненты → презентеры → таски → сторы, а `lib/`, `constants/` и `types/` ничего не знают о приложении.',
+        '`{{own}}/` не зависит от `{{layer}}/`. Зависимости направлены от отображения к бизнес-логике: компоненты → презентеры → таски → сторы, а `lib/`, `utils/`, `constants/` и `types/` ничего не знают о приложении.',
       view: 'View не импортирует `{{target}}`: данные и обработчики готовит презентер.',
     },
   },

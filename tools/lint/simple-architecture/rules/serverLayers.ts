@@ -10,7 +10,8 @@ const FORBIDDEN: Record<string, string[]> = {
   lib: ['routes', 'tasks', 'stores', 'contract'],
   contract: ['routes', 'tasks', 'stores', 'lib'],
   stores: ['routes', 'tasks', 'lib', 'contract'],
-  types: ['routes', 'tasks', 'stores', 'lib', 'contract'],
+  types: ['routes', 'tasks', 'stores', 'lib', 'contract', 'utils'],
+  utils: ['routes', 'tasks', 'stores', 'lib', 'contract'],
 };
 
 const MESSAGE_OF: Record<string, 'routes' | 'tasks' | 'lib' | 'inner'> = {

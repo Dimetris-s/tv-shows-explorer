@@ -46,6 +46,7 @@ export default defineConfig({
       'import/no-unassigned-import': ['warn', { allow: ['**/*.css'] }],
 
       'no-console': ['warn', { allow: ['warn', 'error'] }],
+      'no-nested-ternary': 'error',
 
       'vite-plus/prefer-vite-plus-imports': 'error',
     },
@@ -57,6 +58,8 @@ export default defineConfig({
           'import/no-default-export': 'error',
           'simple-architecture/file-naming': 'error',
           'simple-architecture/presenter-usage': 'error',
+          'simple-architecture/presenter-shape': 'error',
+          'simple-architecture/utils-shape': 'error',
           'simple-architecture/pure-view': 'error',
           'simple-architecture/encapsulated-imports': 'error',
           'simple-architecture/logic-scope': 'error',
@@ -78,6 +81,12 @@ export default defineConfig({
         },
       },
       {
+        files: ['src/lib/utils.ts'],
+        rules: {
+          'simple-architecture/utils-shape': 'off',
+        },
+      },
+      {
         files: ['src/lib/router/**'],
         rules: {
           'no-restricted-imports': 'off',
@@ -89,6 +98,7 @@ export default defineConfig({
           'max-lines': ['error', { max: 120, skipBlankLines: true, skipComments: true }],
           'import/no-default-export': 'error',
           'simple-architecture/server-layers': 'error',
+          'simple-architecture/utils-shape': 'error',
           'simple-architecture/lib-modules': 'error',
         },
       },

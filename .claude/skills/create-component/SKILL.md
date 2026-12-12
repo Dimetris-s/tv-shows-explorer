@@ -43,7 +43,7 @@ pnpm gen:component src/components/Button --wrap button
 
 - Сгенерированный код — заготовка с плейсхолдером `title`. Замени его реальными пропсами и данными.
 - Пропсы опиши в `<Name>.types.ts`. Компонент и презентер используют один и тот же тип.
-- Логику, хуки и обработчики пиши в презентере (`logic/use<Name>Presenter.ts`), в компоненте только JSX (правила: `.claude/rules/view-presenter.md`).
+- Логику, хуки и обработчики пиши в презентере (`logic/use<Name>Presenter.ts`), в компоненте только JSX (правила: `.claude/rules/view-presenter.md`). Вычисления и форматирование — утилиты в `logic/utils/<verbName>.ts`, одна функция — один файл (`.claude/rules/utils.md`).
 - Бизнес-логику и запросы к API вынеси в таски (скилл `create-task`), презентер их только вызывает.
 - Подключи компонент у потребителя через barrel: `import { Name } from './Name'` или `@/components/Name`.
 - Если позже понадобится файл, которого не было (презентер, стили), создай его руками по тем же именам: `logic/use<Name>Presenter.ts`, `<Name>.module.css`, `<Name>.types.ts`. Генератор работает только для новых компонентов. Тип пропсов экспортируй из `index.ts`.

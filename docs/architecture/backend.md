@@ -63,6 +63,7 @@ server/src/
   tasks/            бизнес-логика: функции-глаголы без hono и zod
   stores/           Entity: const cache = {}, const favorite = {}
   types/            доменные типы (Show): ядро, ни от чего не зависит
+  utils/            переиспользуемые утилиты, по необходимости (utils.md)
   lib/              интеграции со сторонним (lib.md)
     http/           httpGet для внешних API
     tvmaze/         core: URL, DTO, запросы; adapters: DTO → Show

@@ -4,10 +4,11 @@ import { useStore } from 'zustand';
 import { useQuery } from '@/lib/query';
 import { selectEmail, sessionStore } from '@/stores/sessionStore';
 
-import { toSearchView } from './searchView';
-import type { SearchResult } from './searchView';
 import { fetchShowsPage } from './tasks/fetchShowsPage';
 import { useDebouncedValue } from './useDebouncedValue';
+import { isSearchPending } from './utils/isSearchPending';
+import { toSearchView } from './utils/toSearchView';
+import type { SearchResult } from './utils/toSearchView';
 
 const DEBOUNCE_MS = 400;
 
@@ -44,7 +45,7 @@ export const useShowSearchPresenter = () => {
     query,
     pendingQuery: trimmedQuery,
     selectedGenre: genre,
-    isSearching: trimmedQuery.length > 0 && (isFetching || trimmedQuery !== searchedQuery),
+    isSearching: isSearchPending({ query: trimmedQuery, searchedQuery, isFetching }),
     view: toSearchView({ query: trimmedQuery, result: data, error }),
     handleQueryChange,
     handleGenreChange,

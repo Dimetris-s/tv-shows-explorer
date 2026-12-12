@@ -43,6 +43,12 @@ import type { ${name}Props } from './${name}.types';
 export const ${name} = (props: ${name}Props) => <Ui${name} {...props} />;
 `;
 
+const paramsOf = ({ name, presenter, props }: ComponentOptions) => {
+  if (!props) return '';
+  if (presenter) return `props: ${name}Props`;
+  return `{ title }: ${name}Props`;
+};
+
 const componentFile = (options: ComponentOptions) => {
   const { name, presenter, props, styles } = options;
   if (options.wrap) return wrapperComponent(options);
@@ -53,7 +59,7 @@ const componentFile = (options: ComponentOptions) => {
     presenter ? `import { use${name}Presenter } from './logic/use${name}Presenter';` : '',
   ].filter(Boolean);
 
-  const params = props ? (presenter ? `props: ${name}Props` : `{ title }: ${name}Props`) : '';
+  const params = paramsOf(options);
   const body = presenter
     ? `  const { title } = use${name}Presenter(${props ? 'props' : ''});\n\n`
     : '';

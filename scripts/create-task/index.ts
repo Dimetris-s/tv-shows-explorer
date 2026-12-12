@@ -58,12 +58,11 @@ if (!/^[a-z][A-Za-z0-9]*$/.test(name) || /^use[A-Z]/.test(name)) {
   fail(`Task name must be a camelCase verb, not a hook: ${name}`);
 }
 
-const isLogicTasks = path.basename(ownerDir) === 'logic';
-const isValidOwner = isServer
-  ? ownerDir === serverSrcDir
-  : isLogicTasks
-    ? isComponentDir(path.dirname(ownerDir))
-    : ownerDir === srcDir || isComponentDir(ownerDir);
+const isValidClientOwner = () => {
+  if (path.basename(ownerDir) === 'logic') return isComponentDir(path.dirname(ownerDir));
+  return ownerDir === srcDir || isComponentDir(ownerDir);
+};
+const isValidOwner = isServer ? ownerDir === serverSrcDir : isValidClientOwner();
 if (!isValidOwner) {
   fail(
     'tasks/ belongs to a component (<Name>/logic/tasks, <Widget>/tasks), to src/tasks or to server/src/tasks.',

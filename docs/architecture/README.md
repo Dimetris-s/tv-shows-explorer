@@ -16,6 +16,7 @@ VIPER: **V**iew, **I**nteractor, **P**resenter, **E**ntity, **R**outer.
 | Backend: граница фронта и бэка      | [backend.md](./backend.md)               |
 | Направление зависимостей            | [dependencies.md](./dependencies.md)     |
 | Lib: модули интеграций              | [lib.md](./lib.md)                       |
+| Utils: утилитарные функции          | [utils.md](./utils.md)                   |
 | Строгость: линтер и лимит строк     | [enforcement.md](./enforcement.md)       |
 | Временные решения (до новых уроков) | [temporary.md](./temporary.md)           |
 

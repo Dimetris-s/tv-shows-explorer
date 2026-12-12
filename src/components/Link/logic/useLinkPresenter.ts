@@ -4,9 +4,7 @@ import { buttonVariants } from '@/components/ui/button';
 import { useNavigate } from '@/lib/router';
 
 import type { LinkProps } from '../Link.types';
-
-const isPlainClick = (event: MouseEvent<HTMLAnchorElement>) =>
-  event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+import { isPlainClick } from './utils/isPlainClick';
 
 export const useLinkPresenter = ({ to, children, variant = 'ghost', className }: LinkProps) => {
   const navigate = useNavigate();

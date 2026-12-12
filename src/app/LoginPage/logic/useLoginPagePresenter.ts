@@ -7,7 +7,7 @@ import { notify } from '@/lib/notifications';
 import { useNavigate } from '@/lib/router';
 import { selectIsSignedIn, sessionStore } from '@/stores/sessionStore';
 
-import { loginErrorMessage } from './loginErrorMessage';
+import { describeLoginError } from './utils/describeLoginError';
 import { logIn } from './tasks/logIn';
 
 export const useLoginPagePresenter = () => {
@@ -32,7 +32,7 @@ export const useLoginPagePresenter = () => {
     logIn(email)
       .then(
         (user) => notify.success('Вы вошли', user.email),
-        (reason: unknown) => setError(loginErrorMessage(reason)),
+        (reason: unknown) => setError(describeLoginError(reason)),
       )
       .finally(() => setIsSubmitting(false));
   };

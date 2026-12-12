@@ -1,24 +1,20 @@
 import type { GenreFilterProps } from '../GenreFilter.types';
+import { formatGenreSummary } from './utils/formatGenreSummary';
+import { markActiveGenre } from './utils/markActiveGenre';
+import { toggleGenre } from './utils/toggleGenre';
 
-export const useGenreFilterPresenter = ({
-  query,
-  genres,
-  selectedGenre,
-  totalCount,
-  filteredCount,
-  onGenreChange,
-}: GenreFilterProps) => {
+export const useGenreFilterPresenter = (props: GenreFilterProps) => {
+  const { genres, selectedGenre, totalCount, onGenreChange } = props;
+
   const handleGenreClick = (genre: string) => () =>
-    onGenreChange(genre === selectedGenre ? null : genre);
+    onGenreChange(toggleGenre(genre, selectedGenre));
   const handleReset = () => onGenreChange(null);
 
   return {
-    summary: selectedGenre
-      ? `${selectedGenre} · ${filteredCount} из ${totalCount}`
-      : `Результатов по «${query}»: ${totalCount}`,
+    summary: formatGenreSummary(props),
     isFiltered: selectedGenre !== null,
     totalCount,
-    genres: genres.map((genre) => ({ ...genre, isActive: genre.name === selectedGenre })),
+    genres: markActiveGenre(genres, selectedGenre),
     handleGenreClick,
     handleReset,
   };

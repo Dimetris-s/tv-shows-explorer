@@ -1,23 +1,21 @@
-import { formatGenres, formatMeta, formatOverline, formatYears } from '../../utils/formatShow';
+import { formatGenres } from '../../utils/formatGenres';
+import { formatOverline } from '../../utils/formatOverline';
 import type { ClassicCardProps } from '../ClassicCard.types';
+import { formatMetaPrefix } from './utils/formatMetaPrefix';
+import { formatPosterCaption } from './utils/formatPosterCaption';
 
-export const useClassicCardPresenter = ({ show, highlightedGenre }: ClassicCardProps) => {
-  const meta = formatMeta(show);
-
-  return {
-    show,
-    name: show.name,
-    overline: formatOverline(show),
-    summary: show.summary,
-    metaPrefix:
-      meta.length > 0 && show.genres.length > 0 ? `${meta.join(' · ')} · ` : meta.join(' · '),
-    genres: formatGenres(show, highlightedGenre, ', '),
-    poster: {
-      imageUrl: show.posterUrl,
-      title: show.name,
-      caption: [formatYears(show), 'нет постера'].filter(Boolean).join(' · '),
-      rating: show.rating,
-      isRunning: show.isRunning,
-    },
-  };
-};
+export const useClassicCardPresenter = ({ show, highlightedGenre }: ClassicCardProps) => ({
+  show,
+  name: show.name,
+  overline: formatOverline(show),
+  summary: show.summary,
+  metaPrefix: formatMetaPrefix(show),
+  genres: formatGenres(show, highlightedGenre, ', '),
+  poster: {
+    imageUrl: show.posterUrl,
+    title: show.name,
+    caption: formatPosterCaption(show),
+    rating: show.rating,
+    isRunning: show.isRunning,
+  },
+});
