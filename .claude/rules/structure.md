@@ -19,7 +19,7 @@ src/
   utils/          # переиспользуемые утилиты
   types/          # переиспользуемые типы
   stores/         # Entity: сторы zustand/vanilla
-  lib/            # модули интеграций: http, query, router, notifications, featureFlags, analytics, cn
+  lib/            # модули интеграций: http, query, router, notifications, featureFlags, analytics, dates, cn
   constants/      # константы приложения: пути маршрутов (paths.ts)
 ```
 

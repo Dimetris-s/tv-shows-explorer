@@ -52,6 +52,7 @@ export const useQuery = <T>(options: UseQueryOptions<T>): QueryResult<T> => {
     isError: entry.status === 'error',
     isSuccess: entry.status === 'success',
     isPreviousData: entry.data === undefined && data !== undefined,
+    updatedAt: entry.updatedAt || null,
     refetch,
   };
 };

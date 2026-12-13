@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import type { MouseEvent } from 'react';
 
 import { buttonVariants } from '@/components/ui/button';
@@ -25,7 +26,7 @@ export const useLinkPresenter = ({
   return {
     href: to,
     children,
-    className: buttonVariants({ variant, className }),
+    className: cn(buttonVariants({ variant }), className),
     handleClick,
   };
 };

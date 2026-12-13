@@ -16,7 +16,8 @@ export const useAppPresenter = () => {
   const favoritesCount = useStore(favoritesStore, (state) => state.count);
   const pathname = usePathname();
 
-  usePageViewTracking({ isEnabled: true });
+  const isAnalyticsPage = pathname === paths.analytics;
+  usePageViewTracking({ isEnabled: !isAnalyticsPage });
 
   useEffect(() => {
     restoreSession().catch(() => undefined);
@@ -36,6 +37,8 @@ export const useAppPresenter = () => {
 
   return {
     isLoginPage: pathname === paths.login,
+    isAnalyticsPage,
+    isSearchPage: pathname !== paths.login && !isAnalyticsPage,
     isFavoritesOpen: isSignedIn && favoritesOpenedAt !== null,
     handleFavoritesOpen,
     handleFavoritesClose,

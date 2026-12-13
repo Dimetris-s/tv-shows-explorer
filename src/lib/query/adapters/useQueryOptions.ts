@@ -16,5 +16,6 @@ export type QueryResult<T> = {
   isError: boolean;
   isSuccess: boolean;
   isPreviousData: boolean;
+  updatedAt: number | null;
   refetch: () => void;
 };

@@ -16,6 +16,8 @@ export const useHeaderPresenter = ({ onFavoritesOpen }: HeaderProps) => {
     isSignedIn,
     canLogIn: isGuest && pathname !== paths.login,
     loginPath: paths.login,
+    analyticsPath: paths.analytics,
+    isAnalyticsPage: pathname === paths.analytics,
     handleFavoritesOpen: onFavoritesOpen,
     handleLoginClick: () => track({ name: 'login_cta_clicked', props: { from: pathname } }),
   };

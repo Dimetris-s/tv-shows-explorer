@@ -62,13 +62,14 @@ const { getAddress, isLoading, error } = useGetCurrentAddress(setAddress);
   - кэш по ключу (`queryKey`), данные свежие `staleTime` (5 минут по умолчанию);
   - одновременные запросы с одним ключом дедуплицируются;
   - запрос отменяется, когда ключ больше никому не нужен (сменился ключ или размонтировался компонент);
-  - флаги `isLoading` (первая загрузка), `isFetching`, `isError`, `isSuccess`, `isPreviousData`, а также `refetch`;
+  - флаги `isLoading` (первая загрузка), `isFetching`, `isError`, `isSuccess`, `isPreviousData`, время последнего успешного ответа `updatedAt`, а также `refetch`;
   - `enabled: false` — не запрашивать (например, пустая строка поиска);
   - `keepPreviousData: true` — показывать прошлые данные, пока грузится новый ключ.
-- `router/` — адаптер над wouter: `useNavigate`, `usePathname` (`tasks.md`, раздел «Router»).
+- `router/` — адаптер над wouter: `useNavigate`, `usePathname`, `useSearchParam(name)` — значение параметра адреса и функция его смены (`tasks.md`, раздел «Router»).
 - `notifications/` — адаптер над sonner: `notify.success(title, description?)`, `notify.info`, `notify.error`. Вызывается в презентерах. Контейнер тостов — компонент `Toaster`.
 - `featureFlags/` — флаги с сервера в реальном времени (`docs/specs/feature-flags.md`). `core/flagsStream.ts` — `EventSource` на `/api/flags/stream`, последний снимок и подписчики, без React; соединение открыто, пока есть подписчики. `adapters/useFeatureFlag(name)` — `useSyncExternalStore` поверх core, как `useCurrentWidth` из resize manager: компонент перерисуется, только когда изменится его флаг. До первого снимка — `null`, значение по умолчанию выбирает презентер. `adapters/getFeatureFlag(name)` — то же без React, для разового чтения (контекст аналитики).
 - `analytics/` — сбор аналитических событий (`docs/specs/analytics.md`). `core/` без React: `createEventQueue` (отправка по размеру пачки или таймеру, при ошибке сети и `5xx` пачка возвращается в очередь и повторяется только по таймеру, `4xx` выбрасывается, лимит размера очереди), `transport` (`httpPost` с `keepalive` и `sendBeacon`), `pageVisibility`. `adapters/`: `track({ name, props })` — событие из каталога контракта, адаптер добавляет `id`, `context` (путь, флаг `showCardDesign`, ширина экрана) и `clientAt`; `trackOnce(key, event)` — одно событие на ключ за загрузку; `flushAnalytics()` — дождаться отправки очереди (перед входом и выходом); `usePageViewTracking({ isEnabled })` — `page_viewed` при смене пути и `page_hidden` при скрытии вкладки, перед отправкой очереди через `sendBeacon`. Вызывается в презентерах, не в тасках. Тесты очереди — `core/eventQueue.test.ts`.
+- `dates/` — форматирование дат и времени по-русски, утилитарный модуль на `Intl`: `formatClock` (14:02:09), `formatShortClock` (14:02), `formatDayMonth` (13 дек.), `formatRelativeTime` (только что, 5 мин. назад, вчера), `formatDuration` (1 мин 30 с).
 - `cn.ts` — настройка `cn` под токены дизайн-системы (алиас `cn` в Vite и `tsconfig`).
 
 Презентер получает данные через `useQuery`, а запрос выполняет таска:
