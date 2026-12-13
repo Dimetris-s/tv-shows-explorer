@@ -6,10 +6,17 @@ import { useNavigate } from '@/lib/router';
 import type { LinkProps } from '../Link.types';
 import { isPlainClick } from './utils/isPlainClick';
 
-export const useLinkPresenter = ({ to, children, variant = 'ghost', className }: LinkProps) => {
+export const useLinkPresenter = ({
+  to,
+  children,
+  variant = 'ghost',
+  className,
+  onClick,
+}: LinkProps) => {
   const navigate = useNavigate();
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.();
     if (!isPlainClick(event)) return;
     event.preventDefault();
     navigate(to);

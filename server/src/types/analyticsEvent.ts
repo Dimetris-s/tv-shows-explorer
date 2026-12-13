@@ -1,7 +1,7 @@
 import type { AnalyticsActor } from './analyticsActor.ts';
 import type { FeatureFlags } from './featureFlags.ts';
 
-type FavoriteProps = { showId: number; showName: string; source: 'search' | 'overlay' };
+type FavoriteProps = { showId: number; showName: string };
 
 type EmptyProps = Record<string, never>;
 

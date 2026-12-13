@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { AnalyticsEventName, AnalyticsEventProps } from '#contract/index.ts';
+import type { AnalyticsContext, AnalyticsEventName, AnalyticsEventProps } from '#contract/index.ts';
 import { FEATURE_FLAG_VALUES } from '#types/featureFlags.ts';
 
 const MAX_BATCH_SIZE = 50;
@@ -13,7 +13,6 @@ const cardDesign = z.enum(FEATURE_FLAG_VALUES.showCardDesign);
 const favoriteProps = z.strictObject({
   showId: z.number().int().positive(),
   showName: z.string(),
-  source: z.enum(['search', 'overlay']),
 });
 
 export const eventPropsSchemas = {
@@ -51,15 +50,17 @@ export const eventPropsSchemas = {
   card_design_exposed: z.strictObject({ design: cardDesign }),
 } satisfies { [Name in AnalyticsEventName]: z.ZodType<AnalyticsEventProps[Name]> };
 
+const contextSchema = z.strictObject({
+  path: z.string(),
+  cardDesign: cardDesign.nullable(),
+  viewport: z.enum(['mobile', 'tablet', 'desktop']),
+}) satisfies z.ZodType<AnalyticsContext>;
+
 export const eventEnvelopeSchema = z.strictObject({
   id: z.uuid(),
   name: z.string(),
   props: z.unknown(),
-  context: z.strictObject({
-    path: z.string(),
-    cardDesign: cardDesign.nullable(),
-    viewport: z.enum(['mobile', 'tablet', 'desktop']),
-  }),
+  context: contextSchema,
   clientAt: z.number(),
 });
 

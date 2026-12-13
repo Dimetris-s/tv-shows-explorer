@@ -7,4 +7,5 @@ export type LinkProps = {
   children: ReactNode;
   variant?: LinkVariant;
   className?: string;
+  onClick?: () => void;
 };

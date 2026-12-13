@@ -22,6 +22,8 @@ subscribeToPageVisibility((isHidden) => {
 
 export const enqueueEvent = (event: ClientEvent) => queue.enqueue(event);
 
+export const flushAnalytics = () => queue.flush();
+
 export const onBeforePageExit = (listener: () => void) => {
   beforeExitListeners.add(listener);
   return () => {

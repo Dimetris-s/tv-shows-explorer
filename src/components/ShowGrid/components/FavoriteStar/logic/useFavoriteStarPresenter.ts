@@ -1,5 +1,6 @@
 import { useStore } from 'zustand';
 
+import { track } from '@/lib/analytics';
 import { favoritesStore, selectIsFavorite } from '@/stores/favoritesStore';
 import { selectIsSignedIn, sessionStore } from '@/stores/sessionStore';
 
@@ -12,11 +13,21 @@ export const useFavoriteStarPresenter = ({ show, placement = 'overlay' }: Favori
   const isVisible = useStore(sessionStore, selectIsSignedIn);
   const isFavorite = useStore(favoritesStore, (state) => selectIsFavorite(state, show));
 
+  const toggle = async () => {
+    try {
+      const { isFavorite: isNowFavorite } = await toggleFavorite(show);
+      notifyFavoriteToggled(show.name, isNowFavorite);
+      track({
+        name: isNowFavorite ? 'favorite_added' : 'favorite_removed',
+        props: { showId: show.id, showName: show.name },
+      });
+    } catch {
+      notifyFavoriteToggleFailed();
+    }
+  };
+
   const handleToggle = () => {
-    toggleFavorite(show).then(
-      (result) => notifyFavoriteToggled(show.name, result.isFavorite),
-      notifyFavoriteToggleFailed,
-    );
+    void toggle();
   };
 
   return {

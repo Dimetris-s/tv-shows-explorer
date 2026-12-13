@@ -85,6 +85,14 @@ describe('createEventQueue', () => {
     expect(sentOnExit).toEqual([[2, 3, 4, 5, 6]]);
   });
 
+  it('flush waits for the batch in flight and then sends the rest', async () => {
+    const { queue, sent } = setup();
+    [1, 2, 3].forEach(queue.enqueue);
+    queue.enqueue(4);
+    await queue.flush();
+    expect(sent).toEqual([[1, 2, 3], [4]]);
+  });
+
   it('sends everything on exit without waiting for the timer', () => {
     const { queue, sent, sentOnExit } = setup();
     queue.enqueue(1);

@@ -11,7 +11,7 @@ export type EventQueueOptions<Event> = {
 export const createEventQueue = <Event>(options: EventQueueOptions<Event>) => {
   let events: Event[] = [];
   let timer: ReturnType<typeof setTimeout> | null = null;
-  let isSending = false;
+  let sending: Promise<void> | null = null;
   let isWaitingToRetry = false;
 
   const keepNewest = () => {
@@ -38,27 +38,39 @@ export const createEventQueue = <Event>(options: EventQueueOptions<Event>) => {
     return batch;
   };
 
-  const flush = async (): Promise<void> => {
-    if (isSending || events.length === 0) return;
-    isSending = true;
-    const batch = takeAll();
-    const outcome = await options.send(batch);
-    isSending = false;
+  const settle = (batch: Event[], outcome: SendOutcome) => {
     if (outcome === 'retry') {
       events = [...batch, ...events];
       keepNewest();
       isWaitingToRetry = true;
       scheduleFlush();
-      return undefined;
+      return;
     }
-    if (events.length >= options.batchSize) return flush();
-    if (events.length > 0) scheduleFlush();
+    if (events.length >= options.batchSize) void flush();
+    else if (events.length > 0) scheduleFlush();
+  };
+
+  const sendBatch = async () => {
+    const batch = takeAll();
+    settle(batch, await options.send(batch));
+  };
+
+  const flush = async (): Promise<void> => {
+    if (sending) {
+      await sending;
+      return flush();
+    }
+    if (events.length === 0) return undefined;
+    sending = sendBatch().finally(() => {
+      sending = null;
+    });
+    return sending;
   };
 
   const enqueue = (event: Event) => {
     events.push(event);
     keepNewest();
-    if (events.length >= options.batchSize && !isWaitingToRetry) void flush();
+    if (events.length >= options.batchSize && !isWaitingToRetry && !sending) void flush();
     else scheduleFlush();
   };
 
@@ -66,5 +78,5 @@ export const createEventQueue = <Event>(options: EventQueueOptions<Event>) => {
     if (events.length > 0) options.sendOnExit(takeAll());
   };
 
-  return { enqueue, flushOnExit };
+  return { enqueue, flush, flushOnExit };
 };

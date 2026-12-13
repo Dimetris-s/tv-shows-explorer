@@ -53,7 +53,7 @@ type EventsBatch = { sentAt: number; events: ClientEvent[] };
 ```
 
 - `id` — uuid события, клиент генерирует его в `track`.
-- `context` добавляет `track` сам (super properties): текущий путь, значение флага `showCardDesign` и ширина экрана. Так флаг становится A/B-тестом: можно сравнить поведение в разных дизайнах карточки.
+- `context` добавляет `track` сам (super properties): текущий путь, значение флага `showCardDesign`, ширина экрана. Так флаг становится A/B-тестом: можно сравнить поведение в разных дизайнах карточки.
 - `clientAt` — время события по часам клиента, `sentAt` — время отправки пачки по тем же часам.
 
 ### Что хранит сервер
@@ -79,7 +79,7 @@ type StoredEvent = Omit<ClientEvent, 'clientAt'> & { at: number; actor: Analytic
 | Жанры     | `genre_selected`                      | `{ query, genre, count }`                                                     |
 |           | `genre_reset`                         | `{ query, genre, source: 'chip' \| 'reset_button' }`                          |
 | Пагинация | `results_page_changed`                | `{ query, genre, from, to }`                                                  |
-| Избранное | `favorite_added` / `favorite_removed` | `{ showId, showName, source: 'search' \| 'overlay' }`                         |
+| Избранное | `favorite_added` / `favorite_removed` | `{ showId, showName }`                                                        |
 |           | `favorites_opened`                    | `{ count }`                                                                   |
 |           | `favorites_closed`                    | `{ secondsOpen }`                                                             |
 | Вход      | `login_cta_clicked`                   | `{ from }` — «Войти» в шапке                                                  |
@@ -116,6 +116,10 @@ type StoredEvent = Omit<ClientEvent, 'clientAt'> & { at: number; actor: Analytic
 - В обработчиках презентеров: событие — реакция на намерение пользователя, как навигация (Router). Таски остаются чистой бизнес-логикой и событий не порождают.
 - События-результаты (`search_performed`, `login_succeeded`, `login_failed`) презентер отправляет, когда таска или запрос завершились.
 - `usePageViewTracking` вызывается в `useAppPresenter`.
+- Перед входом и выходом презентер ждёт `flushAnalytics()` и только потом отправляет запрос. Автора события сервер определяет в момент получения пачки, поэтому иначе события до входа приписались бы пользователю, а `logout_clicked` — новому анониму. Ошибка отправки аналитики вход и выход не блокирует.
+- `favorite_added` и `favorite_removed` отправляются после ответа сервера. Поля «откуда» нет: звёзда в окне «Избранное» видна по последовательности, событие лежит между `favorites_opened` и `favorites_closed`. Звезде не нужно знать, где она нарисована.
+- `card_design_exposed` отправляет `ShowGrid` через `trackOnce`: один раз на значение флага за загрузку страницы.
+- В режиме разработки StrictMode запускает эффекты дважды, поэтому `page_viewed` приходит парой. В продакшен-сборке событие одно.
 
 ## Приём на сервере
 

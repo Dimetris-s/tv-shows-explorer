@@ -9,7 +9,8 @@ import { UserMenu } from './UserMenu';
 import { useHeaderPresenter } from './logic/useHeaderPresenter';
 
 export const Header = (props: HeaderProps) => {
-  const { isSignedIn, canLogIn, loginPath, handleFavoritesOpen } = useHeaderPresenter(props);
+  const { isSignedIn, canLogIn, loginPath, handleFavoritesOpen, handleLoginClick } =
+    useHeaderPresenter(props);
 
   return (
     <header className="flex min-h-18 items-center justify-between gap-4 border-b border-border">
@@ -23,7 +24,7 @@ export const Header = (props: HeaderProps) => {
         </div>
       )}
       {canLogIn && (
-        <Link to={loginPath} variant="outline" className="px-3.5">
+        <Link to={loginPath} variant="outline" className="px-3.5" onClick={handleLoginClick}>
           <LogIn aria-hidden="true" />
           Войти
         </Link>

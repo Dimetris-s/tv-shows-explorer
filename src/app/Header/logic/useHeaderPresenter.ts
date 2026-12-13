@@ -1,6 +1,7 @@
 import { useStore } from 'zustand';
 
 import { paths } from '@/constants/paths';
+import { track } from '@/lib/analytics';
 import { usePathname } from '@/lib/router';
 import { selectIsGuest, selectIsSignedIn, sessionStore } from '@/stores/sessionStore';
 
@@ -16,5 +17,6 @@ export const useHeaderPresenter = ({ onFavoritesOpen }: HeaderProps) => {
     canLogIn: isGuest && pathname !== paths.login,
     loginPath: paths.login,
     handleFavoritesOpen: onFavoritesOpen,
+    handleLoginClick: () => track({ name: 'login_cta_clicked', props: { from: pathname } }),
   };
 };
