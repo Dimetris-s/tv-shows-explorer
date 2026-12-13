@@ -99,7 +99,7 @@ type StoredEvent = Omit<ClientEvent, 'clientAt'> & { at: number; actor: Analytic
 ### Модуль `src/lib/analytics`
 
 - `core/` (без React): очередь, таймер, лимиты, транспорт, подписка на `visibilitychange`.
-- `adapters/`: `track(name, props)` — типизированная обёртка, добавляет `id`, `context`, `clientAt`; `usePageViewTracking()` — `page_viewed` при смене pathname и `page_hidden` при скрытии вкладки.
+- `adapters/`: `track({ name, props })` — принимает событие из каталога (объект, чтобы TypeScript по `name` знал поля `props`), добавляет `id`, `context`, `clientAt`; `usePageViewTracking({ isEnabled })` — `page_viewed` при смене pathname и `page_hidden` при скрытии вкладки.
 - Наружу через `index.ts` — только `track` и `usePageViewTracking`.
 
 ### Очередь и отправка

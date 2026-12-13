@@ -9,6 +9,7 @@ export type RequestOptions = {
   params?: QueryParams;
   body?: unknown;
   timeoutMs?: number;
+  keepalive?: boolean;
 };
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
@@ -30,7 +31,7 @@ export const request = async <T>(
   url: string,
   options: RequestOptions = {},
 ): Promise<T> => {
-  const { signal, params, body, timeoutMs = DEFAULT_TIMEOUT_MS } = options;
+  const { signal, params, body, keepalive, timeoutMs = DEFAULT_TIMEOUT_MS } = options;
   const timeoutSignal = AbortSignal.timeout(timeoutMs);
   const requestSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
 
@@ -39,6 +40,7 @@ export const request = async <T>(
     response = await fetch(buildUrl(url, params), {
       method,
       signal: requestSignal,
+      ...(keepalive && { keepalive }),
       headers: body === undefined ? { Accept: 'application/json' } : JSON_HEADERS,
       ...(body !== undefined && { body: JSON.stringify(body) }),
     });
