@@ -68,6 +68,7 @@ const { getAddress, isLoading, error } = useGetCurrentAddress(setAddress);
 - `router/` — адаптер над wouter: `useNavigate`, `usePathname` (`tasks.md`, раздел «Router»).
 - `notifications/` — адаптер над sonner: `notify.success(title, description?)`, `notify.info`, `notify.error`. Вызывается в презентерах. Контейнер тостов — компонент `Toaster`.
 - `featureFlags/` — флаги с сервера в реальном времени (`docs/specs/feature-flags.md`). `core/flagsStream.ts` — `EventSource` на `/api/flags/stream`, последний снимок и подписчики, без React; соединение открыто, пока есть подписчики. `adapters/useFeatureFlag(name)` — `useSyncExternalStore` поверх core, как `useCurrentWidth` из resize manager: компонент перерисуется, только когда изменится его флаг. До первого снимка — `null`, значение по умолчанию выбирает презентер.
+- `analytics/` — сбор аналитических событий (`docs/specs/analytics.md`). `core/` без React: очередь с отправкой по размеру (10) или таймеру (5 с), `fetch` с `keepalive`, возврат событий в очередь при сетевой ошибке и `5xx`, `sendBeacon` на `visibilitychange → hidden`, лимит 100 событий. `adapters/`: `track(name, props)` — типизирован каталогом событий из контракта сервера, добавляет `id`, `context` и `clientAt`; `usePageViewTracking()` — `page_viewed` и `page_hidden`. Вызывается в презентерах, не в тасках.
 - `cn.ts` — настройка `cn` под токены дизайн-системы (алиас `cn` в Vite и `tsconfig`).
 
 Презентер получает данные через `useQuery`, а запрос выполняет таска:
