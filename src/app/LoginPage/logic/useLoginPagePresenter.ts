@@ -10,7 +10,8 @@ import { selectIsSignedIn, sessionStore } from '@/stores/sessionStore';
 
 import { describeLoginError } from './utils/describeLoginError';
 import { toLoginFailureReason } from './utils/toLoginFailureReason';
-import { logIn } from './tasks/logIn';
+import { requestLogin } from './tasks/requestLogin';
+import { startSession } from './tasks/startSession';
 
 export const useLoginPagePresenter = () => {
   const [email, setEmail] = useState('');
@@ -32,8 +33,9 @@ export const useLoginPagePresenter = () => {
     setIsSubmitting(true);
     try {
       await flushAnalytics();
-      const user = await logIn(email);
+      const user = await requestLogin(email);
       track({ name: 'login_succeeded', props: {} });
+      await startSession(user);
       notify.success('Вы вошли', user.email);
     } catch (reason) {
       track({ name: 'login_failed', props: { reason: toLoginFailureReason(reason) } });
