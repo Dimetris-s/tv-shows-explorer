@@ -1,11 +1,10 @@
-import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
 import { getShowsPage } from '#tasks/getShowsPage.ts';
 
-import type { AppEnv } from './env.ts';
-import { onInvalid } from './onInvalid.ts';
+import type { AppEnv } from '#types/requestContext.ts';
+import { validate } from '#middleware/validate.ts';
 
 const showsQuery = z.object({
   q: z.string().trim().min(1),
@@ -13,17 +12,13 @@ const showsQuery = z.object({
   page: z.coerce.number().int().min(1).default(1),
 });
 
-export const shows = new Hono<AppEnv>().get(
-  '/',
-  zValidator('query', showsQuery, onInvalid),
-  async (c) => {
-    const { q, genre, page } = c.req.valid('query');
-    const result = await getShowsPage({
-      query: q,
-      genre: genre ?? null,
-      page,
-      userId: c.var.user?.email ?? null,
-    });
-    return c.json(result);
-  },
-);
+export const shows = new Hono<AppEnv>().get('/', validate('query', showsQuery), async (c) => {
+  const { q, genre, page } = c.req.valid('query');
+  const result = await getShowsPage({
+    query: q,
+    genre: genre ?? null,
+    page,
+    userId: c.var.user?.email ?? null,
+  });
+  return c.json(result);
+});

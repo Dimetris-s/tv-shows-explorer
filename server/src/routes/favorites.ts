@@ -1,4 +1,3 @@
-import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { z } from 'zod';
 
@@ -8,9 +7,9 @@ import { countFavorites } from '#tasks/countFavorites.ts';
 import { listFavorites } from '#tasks/listFavorites.ts';
 import { removeFavorite } from '#tasks/removeFavorite.ts';
 
-import type { AppEnv } from './env.ts';
-import { onInvalid } from './onInvalid.ts';
-import { requireUser } from './requireUser.ts';
+import type { AppEnv } from '#types/requestContext.ts';
+import { requireUser } from '#middleware/requireUser.ts';
+import { validate } from '#middleware/validate.ts';
 
 const showParam = z.object({ id: z.coerce.number().int().positive() });
 
@@ -18,10 +17,10 @@ export const favorites = new Hono<AppEnv>()
   .use(requireUser)
   .get('/', (c) => c.json(listFavorites(c.var.user.email)))
   .get('/count', (c) => c.json(countFavorites(c.var.user.email)))
-  .put('/:id', zValidator('param', showParam, onInvalid), async (c) => {
+  .put('/:id', validate('param', showParam), async (c) => {
     const result = await addFavorite(c.var.user.email, c.req.valid('param').id);
     return result ? c.json(result) : c.json<ApiError>({ error: 'Show not found' }, 404);
   })
-  .delete('/:id', zValidator('param', showParam, onInvalid), (c) =>
+  .delete('/:id', validate('param', showParam), (c) =>
     c.json(removeFavorite(c.var.user.email, c.req.valid('param').id)),
   );

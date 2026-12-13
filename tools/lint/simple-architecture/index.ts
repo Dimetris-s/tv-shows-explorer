@@ -10,6 +10,7 @@ import { presenterShape } from './rules/presenterShape.ts';
 import { presenterUsage } from './rules/presenterUsage.ts';
 import { pureView } from './rules/pureView.ts';
 import { serverBoundary } from './rules/serverBoundary.ts';
+import { serverKinds } from './rules/serverKinds.ts';
 import { serverLayers } from './rules/serverLayers.ts';
 import { taskShape } from './rules/taskShape.ts';
 import { utilsShape } from './rules/utilsShape.ts';
@@ -30,6 +31,7 @@ const plugin = definePlugin({
     'utils-shape': utilsShape,
     'server-boundary': serverBoundary,
     'server-layers': serverLayers,
+    'server-kinds': serverKinds,
   },
 });
 

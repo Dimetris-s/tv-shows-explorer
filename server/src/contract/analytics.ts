@@ -1,4 +1,9 @@
-import type { ActorId, AnalyticsActor } from '#types/analyticsActor.ts';
+import type {
+  ActorId,
+  AnalyticsActor,
+  InvalidEvent,
+  RejectedEvent,
+} from '#types/analyticsActor.ts';
 import type {
   AnalyticsContext,
   AnalyticsEvent,
@@ -12,6 +17,8 @@ import type {
 export type {
   ActorId,
   AnalyticsActor,
+  InvalidEvent,
+  RejectedEvent,
   AnalyticsContext,
   AnalyticsEvent,
   AnalyticsEventName,
@@ -68,12 +75,4 @@ export type ActorHistory = {
   actor: AnalyticsActorRef;
   stats: ActorStats;
   visits: AnalyticsVisit[];
-};
-
-export type RejectedEvent = {
-  at: number;
-  actor: AnalyticsActor;
-  name: string;
-  reason: string;
-  payload: unknown;
 };

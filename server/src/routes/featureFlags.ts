@@ -1,4 +1,3 @@
-import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
 import { streamSSE } from 'hono/streaming';
 import type { SSEStreamingApi } from 'hono/streaming';
@@ -9,8 +8,8 @@ import { getFeatureFlags } from '#tasks/getFeatureFlags.ts';
 import { setFeatureFlag } from '#tasks/setFeatureFlag.ts';
 import { subscribeToFeatureFlags } from '#tasks/subscribeToFeatureFlags.ts';
 
-import type { AppEnv } from './env.ts';
-import { onInvalid } from './onInvalid.ts';
+import type { AppEnv } from '#types/requestContext.ts';
+import { validate } from '#middleware/validate.ts';
 
 const HEARTBEAT_MS = 25_000;
 
@@ -33,7 +32,7 @@ export const featureFlags = new Hono<AppEnv>()
       }
     });
   })
-  .get('/:name', zValidator('query', flagQuery, onInvalid), (c) => {
+  .get('/:name', validate('query', flagQuery), (c) => {
     const name = c.req.param('name');
     const { value } = c.req.valid('query');
     const flags = setFeatureFlag(name, value);

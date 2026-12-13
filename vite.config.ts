@@ -98,6 +98,7 @@ export default defineConfig({
           'max-lines': ['error', { max: 120, skipBlankLines: true, skipComments: true }],
           'import/no-default-export': 'error',
           'simple-architecture/server-layers': 'error',
+          'simple-architecture/server-kinds': 'error',
           'simple-architecture/utils-shape': 'error',
           'simple-architecture/lib-modules': 'error',
         },

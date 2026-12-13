@@ -14,6 +14,7 @@ export type {
   ClientEvent,
   EventsAccepted,
   EventsBatch,
+  InvalidEvent,
   RejectedEvent,
   TimelineEvent,
   Viewport,

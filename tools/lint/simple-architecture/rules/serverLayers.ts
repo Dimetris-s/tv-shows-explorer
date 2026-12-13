@@ -6,16 +6,18 @@ import { isInside, resolveSpecifier, serverSrcOf } from '../paths.ts';
 
 const FORBIDDEN: Record<string, string[]> = {
   routes: ['stores', 'lib'],
-  tasks: ['routes'],
-  lib: ['routes', 'tasks', 'stores', 'contract'],
-  contract: ['routes', 'tasks', 'stores', 'lib'],
-  stores: ['routes', 'tasks', 'lib', 'contract'],
-  types: ['routes', 'tasks', 'stores', 'lib', 'contract', 'utils'],
-  utils: ['routes', 'tasks', 'stores', 'lib', 'contract'],
+  middleware: ['routes', 'stores', 'lib'],
+  tasks: ['routes', 'middleware'],
+  lib: ['routes', 'middleware', 'tasks', 'stores', 'contract'],
+  contract: ['routes', 'middleware', 'tasks', 'stores', 'lib'],
+  stores: ['routes', 'middleware', 'tasks', 'lib', 'contract'],
+  types: ['routes', 'middleware', 'tasks', 'stores', 'lib', 'contract', 'utils'],
+  utils: ['routes', 'middleware', 'tasks', 'stores', 'lib', 'contract'],
 };
 
-const MESSAGE_OF: Record<string, 'routes' | 'tasks' | 'lib' | 'inner'> = {
+const MESSAGE_OF: Record<string, 'routes' | 'middleware' | 'tasks' | 'lib' | 'inner'> = {
   routes: 'routes',
+  middleware: 'middleware',
   tasks: 'tasks',
   lib: 'lib',
 };
@@ -26,11 +28,17 @@ const layerOf = (file: string, serverSrc: string) =>
 export const serverLayers = defineRule({
   meta: {
     type: 'problem',
-    docs: { description: 'Server dependencies point inward: routes → tasks → stores → types.' },
+    docs: {
+      description:
+        'Server dependencies point inward: routes and middleware → tasks → stores → types.',
+    },
     messages: {
       routes:
         'Роут не обращается к `{{layer}}/` напрямую: вызови таску. Роут только разбирает запрос и отдаёт ответ.',
-      tasks: 'Таска не импортирует роуты: зависимость направлена от роута к таске.',
+      middleware:
+        'Middleware не обращается к `{{layer}}/` напрямую: вызови таску. Middleware работают вокруг роутов и не знают о них.',
+      tasks:
+        'Таска не импортирует роуты и middleware: зависимость направлена от HTTP-слоя к таске.',
       lib: '`lib/` — интеграции со сторонним и не знает приложения: импорт из `{{layer}}/` запрещён. Доменные типы (`types/`) можно.',
       inner:
         '`{{own}}/` стабильнее, чем `{{layer}}/`, и не зависит от него. Зависимости направлены внутрь: роуты → таски → сторы → доменные типы (`types/`).',

@@ -51,19 +51,25 @@ import { getShowsPage } from '@tv/server/src/tasks/getShowsPage'; // ❌ нет 
 ```
 server/src/
   main.ts           запуск: serve(app) на порту из PORT (3000)
-  app.ts            Hono-приложение: middleware session, роуты под /api, onError
-  routes/           HTTP-граница: zod-схемы входа, вызов таски, JSON и статус
+  app.ts            Hono-приложение: middleware identifyVisitor, роуты под /api, onError
+  routes/           только роуты: открыл папку — видишь API сервера
     shows.ts
     favorites.ts
     auth.ts         вход, выход, текущий пользователь
-    session.ts      middleware: cookie session → c.var.user (User | null)
-    requireUser.ts  middleware: без пользователя — 401
-    sessionCookie.ts чтение и запись cookie session
     featureFlags.ts снимок флагов, смена значения, поток SSE
+    analytics/      роут со своими частями — папка, как компонент
+      analytics.ts  приём событий, авторы, история, отклонённые
+      index.ts
+      schemas/      zod-схемы событий
+      utils/        validateAnalyticsEvents
+  middleware/       только middleware
+    identifyVisitor.ts cookie device → c.var.deviceId, cookie session → c.var.user
+    requireUser.ts  без пользователя — 401
+    validate.ts     zValidator с общим ответом 400
   tasks/            бизнес-логика: функции-глаголы без hono и zod
   stores/           Entity: const cache = {}, const favorite = {}
-  types/            доменные типы (Show): ядро, ни от чего не зависит
-  utils/            переиспользуемые утилиты, по необходимости (utils.md)
+  types/            доменные типы (Show) и общие типы сервера (requestContext: что лежит в c.var)
+  utils/            утилиты: sessionCookie, deviceCookie, formatValidationError (utils.md)
   lib/              интеграции со сторонним (lib.md)
     http/           httpGet для внешних API
     tvmaze/         core: URL, DTO, запросы; adapters: DTO → Show
@@ -71,22 +77,26 @@ server/src/
   contract/         публичные типы API: реэкспорт доменных типов и формы ответов
 ```
 
-Дерево плоское: компонентов на сервере нет, поэтому `tasks/` одна. Правила тасок те же, что на фронте (`tasks.md`): глагол, одна функция на файл, большая таска — папка с реэкспортом, лимит 120 строк.
+В каждой папке файлы одного вида: в `routes/` только роуты, в `middleware/` только middleware. Роут, которому нужны свои части, становится папкой `routes/<name>/` с `<name>.ts`, `index.ts` и приватными папками по видам: `schemas/` (zod-схемы входа, когда их много для файла роута) и `utils/` (утилиты роута). Папки `logic/`, как на фронте, здесь нет: она отделяет логику от отображения, а отображения на сервере нет. Общее для нескольких роутов — в `middleware/`, `utils/` или `types/`. Это проверяет линтер `server-kinds`.
+
+Дерево тасок плоское: компонентов на сервере нет, поэтому `tasks/` одна, даже если таску вызывает один роут (`identifyDevice`, `logIn`). Серверная таска — сценарий предметной области, а не помощник роута: тот же сценарий может запустить другой транспорт (мобильное API, фоновая задача, очередь). Поэтому таска не живёт внутри роута, а `tasks/` читается как список того, что умеет сервер. Правила тасок те же, что на фронте (`tasks.md`): глагол, одна функция на файл, большая таска — папка с реэкспортом, лимит 120 строк.
 
 ### Роут — тонкий
 
 Роут похож на презентер: он соединяет транспорт (HTTP) с бизнес-логикой и сам логики не содержит.
 
 ```ts
-shows.get('/', zValidator('query', searchQuery, onInvalid), async (c) => {
+shows.get('/', validate('query', searchQuery), async (c) => {
   const { q, genre, page } = c.req.valid('query');
   return c.json(await getShowsPage({ query: q, genre, page, userId: c.var.user?.email ?? null }));
 });
 ```
 
-- Роут импортирует таски, контракт, `hono`, `zod`. Сторы и `lib/` — только через таски.
-- zod-схемы входа лежат в файле роута: это граница HTTP. Таска получает уже типизированные параметры.
-- Ошибки API — `{ error: string }` со статусом: невалидный вход — `400` (общий hook валидатора), неизвестный ресурс — `404`, сбой TVmaze — `502` (`app.onError`).
+- Роут импортирует таски, middleware, утилиты, контракт, `hono`, `zod`. Сторы и `lib/` — только через таски.
+- zod-схемы входа лежат в файле роута или в его `schemas/`: это граница HTTP. Таски zod не используют, поэтому проверка входа, даже сложная (`validateAnalyticsEvents`), — утилита роута, а не таска. Таска получает уже типизированные параметры. Валидация подключается middleware `validate(target, schema)`: он отвечает `400` с текстом из `formatValidationError`.
+- Роут вызывает одну таску. Если запросу нужно несколько шагов (сохранить годные события, сохранить отклонённые, посчитать итог), это сценарий: таска, которая вызывает другие таски (`ingestAnalyticsEvents`). Иначе порядок шагов придётся повторять в каждом транспорте.
+- zod остаётся на границе, даже когда валидация сложнее одной схемы: `validateAnalyticsEvents` проверяет каждое событие пачки отдельно и отдаёт таске годные и негодные. Автора, время и запись решает таска.
+- Ошибки API — `{ error: string }` со статусом: невалидный вход — `400` (middleware `validate`), неизвестный ресурс — `404`, сбой TVmaze — `502` (`app.onError`).
 
 ### Entity на сервере
 
@@ -104,9 +114,9 @@ shows.get('/', zValidator('query', searchQuery, onInvalid), async (c) => {
 
 ### Авторизация
 
-- Cookie — деталь HTTP: её читает и пишет роут (`sessionCookie.ts`), таски получают и возвращают `sessionId` и `email`.
+- Cookie — деталь HTTP: с ней работают роуты и middleware через утилиты `utils/sessionCookie.ts` и `utils/deviceCookie.ts` (get/set одного значения, как `currentTab.ts` в `utils.md`). Таски получают и возвращают `sessionId`, `deviceId` и `email`, cookie не видят. Идентификаторы создают таски (`logIn`, `createDeviceId`), утилиты cookie только читают и пишут.
 - Таска `logIn` нормализует email (правило «один email — один пользователь») и создаёт сессию, `logOut` её удаляет, `findSessionUser` ищет пользователя по `sessionId`.
-- Middleware `session` кладёт пользователя в `c.var.user` для всех роутов, `requireUser` закрывает роуты избранного (`401`). После `requireUser` тип `c.var.user` — `User`, без `null`.
+- Middleware `identifyVisitor` кладёт в контекст всех роутов `c.var.deviceId` (выдаёт cookie `device`, если её нет) и `c.var.user`, `requireUser` закрывает роуты избранного (`401`). После `requireUser` тип `c.var.user` — `User`, без `null`.
 - Спецификация: `docs/specs/auth.md`.
 
 Таски обращаются к сторам напрямую. Переход на SQLite или Postgres затронет только таски, которые работают со сторами.
